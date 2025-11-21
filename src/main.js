@@ -15,8 +15,25 @@ const calculator = (() => {
     return {add, subtract, multiply, divide}
 })()
 
+function caesarCipher(str, shift) {
+    const alphabet = 'abcdefghijklmnopqrstuvwxyz'
+    const arr = alphabet.split('')
+    const shifted = arr.toSpliced(0, shift).concat(arr.toSpliced(shift))
+
+    function encode(letter) {
+        if (!arr.includes(letter.toLowerCase())) return letter
+        const index = arr.indexOf(letter.toLowerCase())
+        if (letter === letter.toUpperCase()) return shifted[index].toUpperCase()
+        return shifted[index]
+    }
+
+    const encoded = str.split('').map(encode).join('')
+    return encoded
+}
+
 module.exports = {
     capitalize,
     reverseString,
-    calculator
+    calculator,
+    caesarCipher
 }

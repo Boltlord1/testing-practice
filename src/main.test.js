@@ -11,3 +11,7 @@ test('4 and 2 subtract to 2', () => expect(main.calculator.subtract(4, 2)).toBe(
 test('4 and 2 multiply to 8', () => expect(main.calculator.multiply(4, 2)).toBe(8))
 test('4 and 2 divide to 2', () => expect(main.calculator.divide(4, 2)).toBe(2))
 test('Divide by zero returns error', () => expect(main.calculator.divide(4, 0)).toBe('Cannot divide by zero.'))
+
+test('Wraps', () => expect(main.caesarCipher('xyz', 3)).toBe('abc'))
+test('Maintains the cases of letters', () => expect(main.caesarCipher('HeLLo', 3)).toBe('KhOOr'))
+test('Works with spaces and punctuation', () => expect(main.caesarCipher('Hello, World!', 3)).toBe('Khoor, Zruog!'))
